@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>明治〜昭和の文化の変遷</title>
+    <!-- Tailwind CSSを読み込み -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* カスタムスタイルを適用し、くすんだ青/グレー系の色合いを強調 */
+        :root {
+            --color-bg-light: #f7f7f5; /* 非常に薄いクリーム色（背景） */
+            --color-accent-soft: #B0C4DE; /* 薄いスチールブルー（ヘッダー、テーブルヘッダー） */
+            --color-text-dark: #374151; /* 濃いめのグレー（本文） */
+            --color-heading: #738A94; /* くすんだ青/グレー（見出し、アクティブタブ線） */
+            --color-card-bg: #ffffff; /* カード背景 */
+            --color-border-soft: #d1d5db;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-bg-light);
+            color: var(--color-text-dark);
+        }
+        .header-bg {
+            background-color: var(--color-accent-soft);
+        }
+        .text-accent {
+            color: var(--color-heading);
+        }
+        
+        /* --- タブ関連のスタイル --- */
+        .tab-button {
+            padding: 1rem 1.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-radius: 0.5rem 0.5rem 0 0;
+            margin-right: 0.25rem;
+            background-color: transparent;
+            border: none;
+            outline: none;
+            color: var(--color-text-dark);
+            white-space: nowrap; /* ボタン内のテキスト折り返しを防ぐ */
+        }
+        .active-tab {
+            background-color: var(--color-card-bg);
+            border: 1px solid var(--color-border-soft);
+            border-bottom: 3px solid var(--color-heading); /* アクティブなタブを示す強調線 */
+            color: var(--color-heading);
+            margin-bottom: -1px; /* 下の線と重ねるため */
+        }
+        .tab-pane {
+            background-color: var(--color-card-bg);
+            padding: 1.5rem;
+            border-radius: 0 0.75rem 0.75rem 0.75rem; 
+            border: 1px solid var(--color-border-soft);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        /* --- テーブル・プレースホルダーのスタイル --- */
+        th {
+            background-color: var(--color-accent-soft);
+        }
+        .image-placeholder {
+            min-height: 150px;
+            background-color: #E6EBF0; /* B0C4DEより薄い色 */
+            color: #738A94; 
+            border: 2px dashed #B0C4DE;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            text-align: center;
+            border-radius: 0.5rem;
+        }
+        .caption {
+            font-style: italic;
+            font-size: 0.875rem; /* text-sm */
+            color: #6b7280; /* gray-500 */
+            margin-top: 0.5rem;
+        }
+        .quiz-option {
+            transition: background-color 0.2s;
+        }
+        .quiz-option:hover {
+            background-color: #f3f4f6;
+        }
+        /* 共通テスト風の選択肢をより目立たせる */
+        .common-test-choice {
+            transition: all 0.2s;
+            border: 1px solid #e5e7eb;
+        }
+        .common-test-choice:hover {
+            background-color: #f3f4f6;
+            border-color: var(--color-accent-soft);
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <!-- メインコンテナ -->
+    <div class="max-w-4xl mx-auto space-y-8">
+
+        <!-- サイトタイトル -->
+        <header class="header-bg p-6 rounded-xl shadow-lg">
+            <h1 class="text-3xl md:text-5xl font-extrabold text-accent leading-tight">
+                明治から昭和
+            </h1>
+            <p class="mt-2 text-xl font-medium text-gray-600">
+                —「和」と「洋」が織りなす文化の流れ －
+            </p>
+        </header>
+
+        <!-- タブボタンコンテナ -->
+        <div id="tabs" class="flex border-b border-gray-300 -mb-px overflow-x-auto">
+            <button onclick="showTab('tab-intro', this)" id="btn-intro" class="tab-button active-tab">
+                導入（全体）
+            </button>
+            <button onclick="showTab('tab-meiji', this)" id="btn-meiji" class="tab-button">
+                明治 (1868-1912)
+            </button>
+            <button onclick="showTab('tab-taisho', this)" id="btn-taisho" class="tab-button">
+                大正 (1912-1926)
+            </button>
+            <button onclick="showTab('tab-showa', this)" id="btn-showa" class="tab-button">
+                昭和初期 (1926-1945)
+            </button>
+            <!-- 新しいタブボタン -->
+            <button onclick="showTab('tab-quiz', this)" id="btn-quiz" class="tab-button">
+                確認テスト
+            </button>
+        </div>
+
+        <!-- タブコンテンツコンテナ -->
+        <div id="tab-content">
+            
+            <!-- 導入（全体の流れ）タブの内容を更新 -->
+            <div id="tab-intro" class="tab-pane">
+                
+                <section>
+                    <h2 class="text-2xl font-bold mb-4 border-b-2 border-accent pb-2 text-accent">
+                        はじめに：文化変遷の全体像
+                    </h2>
+                    <p class="leading-relaxed">
+                        この時代は、西洋文明の急速な導入（文明開化）によって、人々の生活様式や価値観が劇的に変化した時代です。特に「装い」においては、伝統的な和装と活動的で機能的な洋装が混在する、**「和洋折衷」**という日本独自のスタイルが生まれました。このWebサイトでは、時代ごとの社会背景と、そこから生まれた文化・ファッションの流れを追います。
+                    </p>
+                </section>
+
+                <section>
+                    <h2 class="text-2xl font-bold mb-4 border-b-2 border-accent pb-2 text-accent">
+                        時代ごとの特徴と変遷の流れ 
+                    </h2>
+                    <p class="mb-6">
+                        明治から昭和にかけて、文化の軸足は「政府主導の西洋化」から「個人の自由」へ、そして「国家の統制」へと大きく変遷しました。
+                    </p>
+                    <div class="space-y-6">
+                        <!-- 明治 - 色を修正: くすんだ青系 -->
+                        <div class="p-4 rounded-lg bg-blue-50 border border-blue-200">
+                            <p class="text-xl font-bold text-accent">【明治時代 (1868-1912) ：文明開化】</p>
+                            <p class="mt-2">特徴：<span class="font-semibold text-gray-700">政府主導</span>の西洋化。欧米に追いつくことが目標。</p>
+                            <p class="text-sm mt-1">ファッション：<span class="font-medium">公＝洋装（制服）</span>、私＝和装。和洋折衷の誕生。</p>
+                        </div>
+
+                        <!-- 矢印 -->
+                        <div class="text-center text-4xl text-gray-500 font-bold">
+                            ↓ <span class="text-sm block font-medium text-gray-500">（デモクラシーと好景気による個性の解放）</span>
+                        </div>
+
+                        <!-- 大正 - 色を修正: 明るいニュートラルなグレー系 -->
+                        <div class="p-4 rounded-lg bg-gray-100 border border-gray-300">
+                            <p class="text-xl font-bold text-accent">【大正時代 (1912-1926) ：大衆文化】</p>
+                            <p class="mt-2">特徴：<span class="font-semibold text-gray-700">個人の自由</span>が尊重されるデモクラシーの波。</p>
+                            <p class="text-sm mt-1">ファッション：<span class="font-medium">モダンガール（モガ）</span>の登場。洋装が<span class="font-medium">流行・自己表現</span>へ。</p>
+                        </div>
+
+                        <!-- 矢印 -->
+                        <div class="text-center text-4xl text-gray-500 font-bold">
+                            ↓ <span class="text-sm block font-medium text-gray-500">（世界恐慌と軍国主義への傾倒）</span>
+                        </div>
+
+                        <!-- 昭和初期 - 色を修正: ややくすんだスレートグレー系 -->
+                        <div class="p-4 rounded-lg bg-slate-100 border border-slate-300">
+                            <p class="text-xl font-bold text-accent">【昭和初期 (1926-1945) ：戦時体制】</p>
+                            <p class="mt-2">特徴：<span class="font-semibold text-gray-700">国家による生活の統制</span>。質素倹約の強制。</p>
+                            <p class="text-sm mt-1">ファッション：<span class="font-medium">国民服・もんぺ</span>が標準。贅沢品の排除。</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <h2 class="text-2xl font-bold mb-4 border-b-2 border-accent pb-2 text-accent">
+                        まとめ：変遷の軸は「西洋化」と「日本化」のバランス
+                    </h2>
+                    <p class="leading-relaxed">
+                        明治から昭和にかけての文化の変遷は、西洋の文化をただ模倣するのではなく、日本の生活や美意識に合わせて**「和洋折衷」**という形で変化・調和させていく過程でした。この柔軟なバランス感覚が、日本独自のモダンな文化を形作っていったと言えるでしょう。
+                    </p>
+                </section>
+            </div>
+
+            <!-- 明治 (1868-1912) タブの内容 -->
+            <div id="tab-meiji" class="tab-pane hidden">
+                <section>
+                    <h2 class="text-2xl font-bold mb-2 border-b-2 border-accent pb-2 text-accent">
+                        明治文化 (1868-1912)
+                    </h2>
+                    <p class="text-lg font-semibold text-gray-700 mb-6">
+                        文明開化と「和」の知恵が融合した、黎明期のモダン。
+                    </p>
+
+                    <h3 class="text-xl font-bold mb-3 text-accent">時代背景と文化の誕生</h3>
+                    <div class="p-4 rounded-lg bg-gray-50 border border-gray-200 text-sm">
+                        <p class="font-bold mb-1">【政治・社会】</p>
+                        <p class="mb-2">廃藩置県、富国強兵策の推進。政府は欧米に追いつくため、軍隊や官僚制度で洋装を義務化し、**「公＝洋装、私＝和装」**という明確な使い分けが生まれました。</p>
+                        <p class="font-bold mb-1">【文化・作品】</p>
+                        <p>福沢諭吉の『学問のすゝめ』などの啓蒙思想が広がり、人々の西洋への関心が高まりました。政府主導で鉄道やガス灯などの技術が導入され、都市の風景が一変しました。</p>
+                    </div>
+                </section>
+        
+                <section>
+                    <h3 class="text-xl font-bold mb-3 border-b border-gray-200 pb-1 text-accent">ファッションの変化：公と私の使い分け</h3>
+        
+                    <!-- 明治時代詳細 -->
+                    <div class="p-4 rounded-lg bg-gray-50 border border-gray-200">
+                        <h4 class="text-lg font-semibold mb-2 text-accent">公の制服化と和洋折衷の誕生</h4>
+                        <p class="text-sm mb-4">
+                            男性は公の場で洋服の制服を着るようになりましたが、私生活では和服が中心でした。洋服は高価だったため、一般女性の間では着物（和装）に西洋のショールやブーツ、帽子などの小物を取り入れる**「和洋折衷」**のスタイルが誕生しました。特に女学生の袴姿は活動的で人気のスタイルでした。
+                        </p>
+                        <div class="image-placeholder text-sm italic">
+                            
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- 大正 (1912-1926) タブの内容 -->
+            <div id="tab-taisho" class="tab-pane hidden">
+                <section>
+                    <h2 class="text-2xl font-bold mb-2 border-b-2 border-accent pb-2 text-accent">
+                        大正文化 (1912-1926)
+                    </h2>
+                    <p class="text-lg font-semibold text-gray-700 mb-6">
+                        自由と個性—「デモクラシー」が生んだ、都市生活者の華やかな自己表現。
+                    </p>
+
+                    <h3 class="text-xl font-bold mb-3 text-accent">時代背景と文化の誕生</h3>
+                    <div class="p-4 rounded-lg bg-gray-50 border border-gray-200 text-sm">
+                        <p class="font-bold mb-1">【政治・社会】</p>
+                        <p class="mb-2">大正デモクラシーの風潮が高まり、個人の権利や自由が重視されるようになりました。第一次世界大戦の好景気も手伝い、都市部の庶民の生活水準が向上しました。</p>
+                        <p class="font-bold mb-1">【文化・作品】</p>
+                        <p>都市にはカフェ、喫茶店、洋食店、映画館などが普及し、大衆文化が花開きました。雑誌や新聞を通して、欧米の最新の情報やファッションが紹介され、新しい生活様式への憧れが高まりました。</p>
+                    </div>
+                </section>
+        
+                <section>
+                    <h3 class="text-xl font-bold mb-3 border-b border-gray-200 pb-1 text-accent">ファッションの変化：個性の解放</h3>
+        
+                    <!-- 大正時代詳細 -->
+                    <div class="p-4 rounded-lg bg-gray-50 border border-gray-200">
+                        <h4 class="text-lg font-semibold mb-2 text-accent">「モダンガール（モガ）」の登場</h4>
+                        <p class="text-sm mb-4">
+                            都市部の若い女性たちは、自由な風潮を背景に、断髪（ショートカット）にして洋服を着こなす**モダンガール（モガ）**として登場しました。モガは個性を表現するファッションアイコンとなり、洋装が「特別なもの」から「**流行のファッション**」へと変わったことを象徴しています。
+                        </p>
+                        <div class="image-placeholder text-sm italic">
+                            
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- 昭和初期 (1926-1945) タブの内容 -->
+            <div id="tab-showa" class="tab-pane hidden">
+                <section>
+                    <h2 class="text-2xl font-bold mb-2 border-b-2 border-accent pb-2 text-accent">
+                        昭和初期文化 (1926-1945)
+                    </h2>
+                    <p class="text-lg font-semibold text-gray-700 mb-6">
+                        華麗なモダン都市と、戦時体制による「禁欲」の影。
+                    </p>
+
+                    <h3 class="text-xl font-bold mb-3 text-accent">時代背景と文化の誕生</h3>
+                    <div class="p-4 rounded-lg bg-gray-50 border border-gray-200 text-sm">
+                        <p class="font-bold mb-1">【政治・社会】</p>
+                        <p class="mb-2">世界恐慌の影響を受け経済不安が広がり、その後、軍部が台頭し、国家主義・軍国主義が強まっていきました。国民生活は次第に戦争のための体制へと組み込まれていきます。</p>
+                        <p class="font-bold mb-1">【文化・作品】</p>
+                        <p>戦前の都市では、デパートや大規模な駅舎などが整備され、最後のモダン文化が花開きましたが、次第に政府は「贅沢は敵」のスローガンのもと、文化や生活の統制を強めていきました。</p>
+                    </div>
+                </section>
+        
+                <section>
+                    <h3 class="text-xl font-bold mb-3 border-b border-gray-200 pb-1 text-accent">ファッションの変化：自由から統制へ</h3>
+        
+                    <!-- 昭和初期詳細 -->
+                    <div class="p-4 rounded-lg bg-gray-50 border border-gray-200">
+                        <h4 class="text-lg font-semibold mb-2 text-accent">日常への浸透と強制的な抑制</h4>
+                        <p class="text-sm mb-4">
+                            都会では洋服が一般の人々にも浸透し始めましたが、戦時体制の強化に伴い、派手な洋服や自由なファッションは規制されました。男性は**国民服**、女性は**もんぺ**といった、機能的で地味な服装が推奨され、これが「標準の装い」となっていきました。
+                        </p>
+                        <div class="image-placeholder text-sm italic">
+                            
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- 確認テストタブの内容 -->
+            <div id="tab-quiz" class="tab-pane hidden">
+                <section>
+                    <h2 class="text-2xl font-bold mb-4 border-b-2 border-accent pb-2 text-accent">
+                        基礎知識チェック
+                    </h2>
+                    <p class="mb-6">
+                        各時代の特徴を覚えているか確認してみましょう。選択肢を選んで「解答をチェック」ボタンを押してください。
+                    </p>
+
+                    <form id="quiz-form" class="space-y-8">
+                        <!-- 質問1 -->
+                        <div class="p-4 rounded-lg bg-gray-50 border border-gray-200">
+                            <p class="font-bold mb-3">Q1. 文明開化と「公＝洋装、私＝和装」という使い分けが定着した時代は？</p>
+                            <label class="block mb-1 quiz-option"><input type="radio" name="q1" value="meiji" class="mr-2"> 明治</label>
+                            <label class="block mb-1 quiz-option"><input type="radio" name="q1" value="taisho" class="mr-2"> 大正</label>
+                            <label class="block quiz-option"><input type="radio" name="q1" value="showa" class="mr-2"> 昭和初期</label>
+                        </div>
+
+                        <!-- 質問2 -->
+                        <div class="p-4 rounded-lg bg-gray-50 border border-gray-200">
+                            <p class="font-bold mb-3">Q2. 大正デモクラシーの風潮の中で登場した、洋装の女性のファッションアイコンの名称は？</p>
+                            <label class="block mb-1 quiz-option"><input type="radio" name="q2" value="moga" class="mr-2"> モダンガール（モガ）</label>
+                            <label class="block mb-1 quiz-option"><input type="radio" name="q2" value="geisha" class="mr-2"> 芸者</label>
+                            <label class="block quiz-option"><input type="radio" name="q2" value="yamatonadeshiko" class="mr-2"> 大和撫子</label>
+                        </div>
+
+                        <!-- 質問3 -->
+                        <div class="p-4 rounded-lg bg-gray-50 border border-gray-200">
+                            <p class="font-bold mb-3">Q3. 戦時体制下で、女性に推奨された機能的で地味な服装は？</p>
+                            <label class="block mb-1 quiz-option"><input type="radio" name="q3" value="hakama" class="mr-2"> 袴</label>
+                            <label class="block mb-1 quiz-option"><input type="radio" name="q3" value="monpe" class="mr-2"> もんぺ</label>
+                            <label class="block quiz-option"><input type="radio" name="q3" value="kimono" class="mr-2"> 振袖</label>
+                        </div>
+
+                        <button type="button" onclick="checkAnswers()" class="px-6 py-3 bg-gray-600 hover:bg-gray-700 text-white font-bold rounded-lg transition duration-150">
+                            解答をチェック
+                        </button>
+                    </form>
+                    
+                    <div id="quiz-result" class="mt-4 p-4 rounded-lg border hidden font-bold text-center">
+                        <!-- 結果が表示される -->
+                    </div>
+
+                </section>
+                
+                <!-- 共通テスト風：資料読解問題セクション -->
+                <section class="mt-8 pt-8 border-t border-gray-300">
+                    <h2 class="text-2xl font-bold mb-4 border-b-2 border-accent pb-2 text-accent">
+                        共通テスト風：実践問題（全20問）
+                    </h2>
+                    <p class="mb-6">
+                        より深い理解度を測る問題（4択）に挑戦しましょう。適切な選択肢を選び、「解答解説」ボタンで答え合わせをしてください。
+                    </p>
+
+                    <div id="common-test-quiz-container">
+                        <!-- ここに問題と選択肢がJavaScriptで挿入される -->
+                        <div id="common-test-question-box" class="p-4 rounded-lg bg-gray-50 border border-gray-200 space-y-4">
+                            <!-- Question and choices loaded here -->
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-3 mt-5">
+                            <button type="button" onclick="checkCommonTestAnswer()" id="check-common-test-btn" class="flex-1 px-6 py-3 bg-gray-600 hover:bg-gray-700 text-white font-bold rounded-lg transition duration-150">
+                                解答解説
+                            </button>
+                            <button type="button" onclick="nextCommonTestQuestion()" id="next-common-test-btn" class="flex-1 px-6 py-3 bg-accent border border-accent hover:bg-opacity-90 text-white font-bold rounded-lg transition duration-150" disabled>
+                                次へ
+                            </button>
+                        </div>
+
+                        <div id="common-test-result" class="mt-4 p-4 rounded-lg border hidden text-left text-sm space-y-2">
+                            <!-- 結果と解説が表示される -->
+                        </div>
+                    </div>
+                </section>
+            </div>
+            
+        </div>
+
+    </div>
+
+    <!-- JavaScript for Tab Logic and Quiz -->
+    <script>
+        // -----------------------------------------------------
+        // 共通のタブ切り替えロジック
+        // -----------------------------------------------------
+        function showTab(tabId, clickedButton) {
+            // 1. 全てのタブコンテンツを非表示にする
+            const tabPanes = document.querySelectorAll('.tab-pane');
+            tabPanes.forEach(pane => {
+                pane.classList.add('hidden');
+            });
+
+            // 2. 指定されたタブコンテンツを表示する
+            const targetPane = document.getElementById(tabId);
+            if (targetPane) {
+                targetPane.classList.remove('hidden');
+            }
+
+            // 3. 全てのタブボタンのactiveクラスを解除する
+            const tabButtons = document.querySelectorAll('.tab-button');
+            tabButtons.forEach(button => {
+                button.classList.remove('active-tab');
+            });
+
+            // 4. クリックされたボタンにactiveクラスを付与する
+            if (clickedButton) {
+                clickedButton.classList.add('active-tab');
+            }
+            
+            // 5. 確認テストタブが表示されたら共通テスト問題を初期化
+            if (tabId === 'tab-quiz') {
+                displayCommonTestQuestion(currentQuestionIndex);
+            }
+        }
+
+        // -----------------------------------------------------
+        // 基礎知識チェック（既存のクイズ）ロジック
+        // -----------------------------------------------------
+        function checkAnswers() {
+            const form = document.getElementById('quiz-form');
+            const resultDiv = document.getElementById('quiz-result');
+            
+            // 正解の定義
+            const correctAnswers = {
+                q1: 'meiji',
+                q2: 'moga',
+                q3: 'monpe'
+            };
+            
+            let score = 0;
+            const totalQuestions = 3;
+            let feedbackHTML = '<div>';
+
+            // 質問1のチェック
+            const q1Answer = form.elements['q1'].value;
+            if (q1Answer === correctAnswers.q1) {
+                score++;
+                feedbackHTML += '<p class="text-green-600">Q1. 正解！</p>';
+            } else {
+                feedbackHTML += '<p class="text-red-600">Q1. 不正解... 正解は「明治」です。</p>';
+            }
+
+            // 質問2のチェック
+            const q2Answer = form.elements['q2'].value;
+            if (q2Answer === correctAnswers.q2) {
+                score++;
+                feedbackHTML += '<p class="text-green-600">Q2. 正解！</p>';
+            } else {
+                feedbackHTML += '<p class="text-red-600">Q2. 不正解... 正解は「モダンガール（モガ）」です。</p>';
+            }
+
+            // 質問3のチェック
+            const q3Answer = form.elements['q3'].value;
+            if (q3Answer === correctAnswers.q3) {
+                score++;
+                feedbackHTML += '<p class="text-green-600">Q3. 正解！</p>';
+            } else {
+                feedbackHTML += '<p class="text-red-600">Q3. 不正解... 正解は「もんぺ」です。</p>';
+            }
+
+            // 総合結果
+            const percentage = (score / totalQuestions) * 100;
+            let resultClass = '';
+            if (score === totalQuestions) {
+                resultClass = 'border-green-400 bg-green-100 text-green-700';
+            } else if (score >= 1) {
+                resultClass = 'border-yellow-400 bg-yellow-100 text-yellow-700';
+            } else {
+                resultClass = 'border-red-400 bg-red-100 text-red-700';
+            }
+
+            feedbackHTML += `</div><p class="text-xl mt-4">総合得点: ${score} / ${totalQuestions} 問 (${percentage.toFixed(0)}%)</p>`;
+
+            // 結果表示をリセットしてからクラスと内容を設定
+            resultDiv.className = `mt-4 p-4 rounded-lg border ${resultClass}`;
+            resultDiv.innerHTML = feedbackHTML;
+            resultDiv.classList.remove('hidden');
+
+            // スクロールして結果を表示（モバイル対応）
+            resultDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        
+        // -----------------------------------------------------
+        // 共通テスト風クイズ ロジック
+        // -----------------------------------------------------
+        const commonTestQuestions = [
+            // 1. 明治（初期導入）
+            {
+                prompt: "明治初期に政府が推進した、西洋の文化や技術を積極的に取り入れる政策を指す言葉として、最も適切なものはどれか。",
+                choices: [
+                    "富国強兵",
+                    "大正デモクラシー",
+                    "文明開化", // Correct
+                    "四民平等",
+                ],
+                answerIndex: 2,
+                explanation: "「文明開化」は明治時代に西洋の文化・制度・技術を導入し、生活様式や考え方を近代化しようとした社会現象を指します。"
+            },
+            // 2. 明治（ファッションの使い分け）
+            {
+                prompt: "明治時代に定着した、男性の装いにおける特徴的な使い分けについて、最も正確に説明しているものはどれか。",
+                choices: [
+                    "公の場では和服、私的な場では洋服を着用した。",
+                    "公の場では洋服、私的な場では和服を着用した。", // Correct
+                    "公私ともに洋服の着用が義務付けられた。",
+                    "公私ともに和服が主流で、洋服はほとんど見られなかった。",
+                ],
+                answerIndex: 1,
+                explanation: "明治政府は官僚や軍人に洋装を義務付けたため、公的な場では洋服（制服）が、庶民の私生活では和服が中心となる「公＝洋装、私＝和装」という使い分けが定着しました。"
+            },
+            // 3. 明治（女性の和洋折衷）
+            {
+                prompt: "明治時代に女学生の間で流行し、活動的な装いとして人気を博したスタイルはどれか。",
+                choices: [
+                    "断髪に洋服姿（モガ）",
+                    "着物に西洋のショールとブーツを合わせた和洋折衷",
+                    "振袖に帯を締めた正装",
+                    "袴姿", // Correct
+                ],
+                answerIndex: 3,
+                explanation: "女学生の袴姿は、動きやすく学習に適した服装として普及し、明治の女学生のシンボルとなりました。着物に洋風小物を合わせた「和洋折衷」も一般の女性に普及しましたが、袴姿が特に女学生の流行です。"
+            },
+            // 4. 大正（社会背景）
+            {
+                prompt: "大正時代に文化の背景となった、個人の権利や自由を求める政治・社会の風潮を指す言葉はどれか。",
+                choices: [
+                    "版籍奉還",
+                    "殖産興業",
+                    "富国強兵",
+                    "大正デモクラシー", // Correct
+                ],
+                answerIndex: 3,
+                explanation: "大正時代は、普通選挙運動などに代表される自由主義的な風潮、すなわち「大正デモクラシー」が広がり、個人の尊重が文化やファッションにも影響を与えました。"
+            },
+            // 5. 大正（モガの特徴）
+            {
+                prompt: "大正時代に登場した「モダンガール（モガ）」のファッションアイコンとしての主な特徴はどれか。",
+                choices: [
+                    "着物に西洋のショールとブーツを合わせる。",
+                    "ショートカット（断髪）に洋服を着こなす。", // Correct
+                    "戦闘服としてのもんぺを着用する。",
+                    "公務の制服として洋装を採用する。",
+                ],
+                answerIndex: 1,
+                explanation: "モガは、断髪（ショートカット）にして活動的な洋服を着用し、西洋のライフスタイルを積極的に取り入れた、大正時代の新しい女性像を象徴しました。"
+            },
+            // 6. 大正（文化施設）
+            {
+                prompt: "大正時代に都市部で普及し、大衆文化の発展を支えた施設として、最も適切でないものはどれか。",
+                choices: [
+                    "カフェ",
+                    "映画館",
+                    "百貨店",
+                    "藩校", // Correct (江戸時代の教育機関)
+                ],
+                answerIndex: 3,
+                explanation: "藩校は江戸時代の教育機関であり、大正時代の都市大衆文化の普及に寄与したのはカフェ、映画館、デパートなどの近代的な施設です。"
+            },
+            // 7. 昭和初期（社会背景）
+            {
+                prompt: "昭和初期の軍国主義体制下で、国民の生活や文化が統制された背景にあるスローガンとして知られるものはどれか。",
+                choices: [
+                    "四民平等",
+                    "学問のすゝめ",
+                    "贅沢は敵", // Correct
+                    "文明開化",
+                ],
+                answerIndex: 2,
+                explanation: "戦時体制下では、物資の浪費を防ぎ、国民の生活を戦争遂行のために統一するため、「贅沢は敵だ」というスローガンが掲げられ、質素倹約が強制されました。"
+            },
+            // 8. 昭和初期（女性の服装）
+            {
+                prompt: "戦時体制が強化された昭和初期に、女性の標準的な服装として推奨された、機能的で地味な衣服は何か。",
+                choices: [
+                    "もんぺ", // Correct
+                    "袴",
+                    "振袖",
+                    "洋装のワンピース",
+                ],
+                answerIndex: 0,
+                explanation: "もんぺは動きやすく、物資も節約できるため、戦時下の女性の「標準服」として普及が奨励されました。"
+            },
+            // 9. 時代比較（明治VS大正）
+            {
+                prompt: "明治時代の洋装の導入と、大正時代の洋装の普及について、その性質の違いを比較した記述として最も適切なものはどれか。",
+                choices: [
+                    "明治は民間主導、大正は政府主導。",
+                    "明治は個人の自由、大正は国家の統制。",
+                    "明治は制服・儀礼的、大正はファッション・自己表現的。", // Correct
+                    "両時代を通じて、洋服は富裕層のみに限定されていた。",
+                ],
+                answerIndex: 2,
+                explanation: "明治は主に政府が洋装を制服・儀礼服として導入したのに対し、大正はデモクラシーと好景気を背景に、洋服が個人の趣味や流行として広く受容されました。"
+            },
+            // 10. 和洋折衷
+            {
+                prompt: "日本の近代文化の特徴をよく表す「和洋折衷」という言葉が指す意味として、最も適切なものはどれか。",
+                choices: [
+                    "西洋の文化を完全に模倣すること。",
+                    "日本の伝統文化のみを守り続けること。",
+                    "日本の伝統と西洋の文化を融合・調和させること。", // Correct
+                    "文化を公私で使い分けること。",
+                ],
+                answerIndex: 2,
+                explanation: "和洋折衷は、日本の「和」と西洋の「洋」の要素を組み合わせて新しい調和を生み出すことを意味し、近代日本の文化の大きな特徴です。"
+            },
+            // 11. 大衆文化
+            {
+                prompt: "大正デモクラシーの時代に、都市部の庶民に広く普及した、新聞や雑誌などのマスメディアを通じた文化の総称は何か。",
+                choices: [
+                    "宮廷文化",
+                    "貴族文化",
+                    "大衆文化", // Correct
+                    "伝統文化",
+                ],
+                answerIndex: 2,
+                explanation: "大正時代は都市生活者の増加とメディアの発達により、庶民が楽しむ「大衆文化」が成立し、発展しました。"
+            },
+            // 12. 建築様式
+            {
+                prompt: "明治時代の建築において、西洋の様式を取り入れた様式を指し、赤レンガの建物などに代表されるものは何か。",
+                choices: [
+                    "寝殿造",
+                    "数寄屋造",
+                    "擬洋風建築", // Correct
+                    "ゴシック様式",
+                ],
+                answerIndex: 2,
+                explanation: "擬洋風建築（ぎようふうけんちく）は、明治時代初期に、西洋の技術や知識が未熟な職人が、西洋風の外観を模倣して建てた建物を指します。"
+            },
+            // 13. 大正デモクラシーの反動
+            {
+                prompt: "大正時代に自由な文化が花開いた後、昭和初期にその自由が抑制された主な原因は何か。",
+                choices: [
+                    "国民の洋装への飽き",
+                    "西洋文化の全面的な禁止",
+                    "軍国主義と戦時体制への移行", // Correct
+                    "資本主義経済の破綻",
+                ],
+                answerIndex: 2,
+                explanation: "自由で華やかな大正文化は、昭和初期の軍部台頭と戦時体制への移行によって、「贅沢」として厳しく規制され、抑制されました。"
+            },
+            // 14. 昭和初期（男性の服装）
+            {
+                prompt: "戦時体制下で、一般の男性に政府から奨励され、定着した統一的な服装は何か。",
+                choices: [
+                    "背広（スーツ）",
+                    "燕尾服",
+                    "国民服", // Correct
+                    "着物と羽織",
+                ],
+                answerIndex: 2,
+                explanation: "国民服は、昭和初期の国家総動員体制下で、男性の統一的な服装として制定され、簡素化と物資節約のために奨励されました。"
+            },
+            // 15. 明治の啓蒙思想
+            {
+                prompt: "明治の文明開化期に、西洋の民主主義や科学を啓蒙し、『学問のすゝめ』を著した人物は誰か。",
+                choices: [
+                    "夏目漱石",
+                    "福沢諭吉", // Correct
+                    "森鷗外",
+                    "伊藤博文",
+                ],
+                answerIndex: 1,
+                explanation: "福沢諭吉は『学問のすゝめ』などで、個人主義や民主主義思想を広く庶民に紹介し、文明開化の精神的支柱となりました。"
+            },
+            // 16. 大正（ファッションの呼称）
+            {
+                prompt: "大正時代に、和服に洋風のストールや帽子などを組み合わせた女性のスタイルを何と呼んだか。",
+                choices: [
+                    "モガ",
+                    "和洋折衷", // Correct (このスタイル自体は明治から存在し、大正でも引き続き見られた)
+                    "制服",
+                    "もんぺ",
+                ],
+                answerIndex: 1,
+                explanation: "和服に洋風の小物を取り入れたスタイルは、明治時代に登場し、大正時代にもモダンな装いの一つとして広く行われていた「和洋折衷」です。"
+            },
+            // 17. 時代対応（自由）
+            {
+                prompt: "次の時代の組み合わせのうち、「自由な個人の表現」という価値観が最も強く反映されたのはどの時代か。",
+                choices: [
+                    "明治時代",
+                    "大正時代", // Correct
+                    "昭和初期",
+                    "幕末",
+                ],
+                answerIndex: 1,
+                explanation: "大正時代は「大正デモクラシー」の風潮が強く、個人の自由や自我の解放が文化やファッションにおいて重要なテーマとなりました。"
+            },
+            // 18. 時代対応（統制）
+            {
+                prompt: "次の時代の組み合わせのうち、「国家による生活の統制」という価値観が最も強く反映されたのはどの時代か。",
+                choices: [
+                    "明治時代",
+                    "大正時代",
+                    "昭和初期", // Correct
+                    "平成時代",
+                ],
+                answerIndex: 2,
+                explanation: "昭和初期、特に戦時体制下においては、国策遂行のために衣食住全般にわたる厳しい統制が敷かれました。"
+            },
+            // 19. 用語の定義
+            {
+                prompt: "西洋の技術や文化を急速に取り入れる「文明開化」の時代背景として、最も適切でない記述はどれか。",
+                choices: [
+                    "廃藩置県が実施され、中央集権国家の基盤が整備された。",
+                    "富国強兵策のもと、軍事力の近代化が急がれた。",
+                    "藩校制度が復活し、伝統的な教育が再評価された。", // Correct
+                    "鉄道やガス灯などのインフラが整備され始めた。",
+                ],
+                answerIndex: 2,
+                explanation: "文明開化の時代には、藩校のような旧体制の教育機関は廃止され、西洋式の学校制度が導入されました。"
+            },
+            // 20. 総合問題
+            {
+                prompt: "明治・大正・昭和初期を通じて、日本のファッション文化がたどった変遷の流れとして、最も正確なものはどれか。",
+                choices: [
+                    "公私ともに和服 → 公私ともに洋服 → 和服の完全な復興",
+                    "政府主導の洋装導入 → 個人の自由な洋装流行 → 戦時下の強制的な質素化", // Correct
+                    "和洋折衷の定着 → モガの登場 → 制服の廃止",
+                    "個人の洋装流行 → 政府主導の制服導入 → 伝統和服の復興",
+                ],
+                answerIndex: 1,
+                explanation: "明治（政府主導の制服・儀礼）→大正（自由・流行）→昭和初期（統制・質素）の流れが、この時期の日本の洋装の変遷を最もよく表しています。"
+            },
+        ];
+
+        let currentQuestionIndex = 0;
+        let answered = false;
+
+        function displayCommonTestQuestion(index) {
+            const container = document.getElementById('common-test-question-box');
+            const resultDiv = document.getElementById('common-test-result');
+            const checkBtn = document.getElementById('check-common-test-btn');
+            const nextBtn = document.getElementById('next-common-test-btn');
+            
+            // 質問が存在するかチェック
+            if (index >= commonTestQuestions.length) {
+                container.innerHTML = '<p class="font-bold text-lg text-green-700 text-center">全問終了！お疲れ様でした！</p>';
+                checkBtn.disabled = true;
+                nextBtn.disabled = true;
+                resultDiv.classList.add('hidden');
+                return;
+            }
+
+            const q = commonTestQuestions[index];
+            let html = `<p class="font-bold mb-3">問${index + 1}.（全${commonTestQuestions.length}問）</p>`;
+            html += `<p class="mb-4">${q.prompt}</p>`;
+            html += '<form id="common-test-form" class="space-y-2">';
+            
+            q.choices.forEach((choice, i) => {
+                // 選択肢をラジオボタンとして生成。nameは常に 'ctq'
+                html += `
+                    <label class="block common-test-choice p-2 rounded cursor-pointer">
+                        <input type="radio" name="ctq" value="${i}" class="mr-2"> 
+                        ${i + 1}. ${choice}
+                    </label>
+                `;
+            });
+
+            html += '</form>';
+            container.innerHTML = html;
+
+            // 状態のリセット
+            resultDiv.classList.add('hidden');
+            resultDiv.innerHTML = '';
+            checkBtn.disabled = false;
+            nextBtn.disabled = true;
+            answered = false;
+        }
+
+        function checkCommonTestAnswer() {
+            if (answered) return; 
+
+            const form = document.getElementById('common-test-form');
+            const resultDiv = document.getElementById('common-test-result');
+            const nextBtn = document.getElementById('next-common-test-btn');
+            const checkBtn = document.getElementById('check-common-test-btn');
+            const q = commonTestQuestions[currentQuestionIndex];
+            
+            const selectedOption = form.elements['ctq'].value;
+            
+            if (selectedOption === "") {
+                // 未選択の場合の処理
+                resultDiv.className = `mt-4 p-4 rounded-lg border border-red-400 bg-red-100 text-red-700`;
+                resultDiv.innerHTML = '<p class="text-red-700">選択肢を選んでから解答解説ボタンを押してください。</p>';
+                resultDiv.classList.remove('hidden');
+                nextBtn.disabled = true;
+                resultDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+
+            const isCorrect = parseInt(selectedOption) === q.answerIndex;
+            
+            let resultHTML = '';
+            let resultClass = '';
+
+            if (isCorrect) {
+                resultHTML += `<p class="text-xl font-bold text-green-700">正解です！</p>`;
+                resultClass = 'border-green-400 bg-green-100';
+            } else {
+                resultHTML += `<p class="text-xl font-bold text-red-700">残念、不正解です。</p>`;
+                resultClass = 'border-red-400 bg-red-100';
+            }
+            
+            resultHTML += `<p class="mt-2 font-bold text-gray-700">正解は ${q.answerIndex + 1}. ${q.choices[q.answerIndex]} です。</p>`;
+            resultHTML += `<p class="mt-3 text-gray-600">【解説】${q.explanation}</p>`;
+
+            // 回答済みにする
+            answered = true;
+            checkBtn.disabled = true;
+            nextBtn.disabled = false;
+
+            // 選択肢の色付け
+            document.querySelectorAll('#common-test-form input[type="radio"]').forEach(radio => {
+                const label = radio.closest('label');
+                label.classList.remove('common-test-choice', 'bg-red-200', 'bg-green-200');
+                
+                if (parseInt(radio.value) === q.answerIndex) {
+                    label.classList.add('bg-green-200', 'font-bold'); // 正解
+                } else if (radio.checked) {
+                    label.classList.add('bg-red-200'); // 不正解
+                }
+                radio.disabled = true;
+            });
+
+
+            // 結果表示
+            resultDiv.className = `mt-4 p-4 rounded-lg border ${resultClass}`;
+            resultDiv.innerHTML = resultHTML;
+            resultDiv.classList.remove('hidden');
+
+            // スクロールして結果を表示
+            resultDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function nextCommonTestQuestion() {
+            currentQuestionIndex++;
+            displayCommonTestQuestion(currentQuestionIndex);
+        }
+
+        // ページロード時にデフォルトで「導入」タブを表示する
+        document.addEventListener('DOMContentLoaded', () => {
+            // 最初に「導入」タブが表示されるように初期設定
+            const initialTabButton = document.getElementById('btn-intro');
+            showTab('tab-intro', initialTabButton);
+            
+            // 共通テストの初期化はshowTabで行うため不要（タブ切り替え時に実行される）
+        });
+    </script>
+
+    <!-- フッター -->
+    <footer class="mt-12 text-center text-gray-500 text-sm p-4">
+        &copy; 文化変遷の解説ウェブサイト
+    </footer>
+
+</body>
+</html>
